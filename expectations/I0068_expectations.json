@@ -1,0 +1,295 @@
+[
+  {
+    "id": "I0068-business-error-200E",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "FEMAGO-INV-ERROR"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"invoiceResponse\": {\"requestID\": \"REQ-2024-INV-00000099\", \"referenceDocumentNumber\": \"FEMAGO-INV-ERROR\", \"invoiceNumber\": \"\", \"postingDate\": \"\", \"return\": [{\"messageType\": \"E\", \"message\": \"Earmark document not found or amount exceeds open commitment.\"}]}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "INVALID-REQUEST-400"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Required: invoiceRequest.documentType, referenceDocumentNumber, accountGL[].reservationDocument, reservationDocumentItem, amountDocumentCurrencyGL.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /CreateInvoices.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"POST /CreateInvoices/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-conflict-409",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "DUPLICATE-CONFLICT-409"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 409,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Invoice with this reference document number already posted in SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-unsup-media-415",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "headers": {
+        "Content-Type": [
+          "application/xml"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 415,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 415, \"error\": \"Unsupported Media Type\", \"message\": \"Content-Type 'application/xml' not supported. Use application/json.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "RATE-LIMIT-429"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "ERROR-500"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateInvoices",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "invoiceRequest": {
+            "referenceDocumentNumber": "MAINTENANCE-503"
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0068-success-200",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0068_v1_2_4.yaml",
+      "operationId": "createInvoices"
+    },
+    "httpResponseTemplate": {
+      "templateType": "VELOCITY",
+      "template": "#set($ld = $request.class.forName(\"java.time.LocalDate\"))\n#set($dtf = $request.class.forName(\"java.time.format.DateTimeFormatter\"))\n#set($today = $ld.getMethod(\"now\").invoke(null))\n#set($fmt = $dtf.getMethod(\"ofPattern\", $request.class.forName(\"java.lang.String\")).invoke(null, \"yyyyMMdd\"))\n#set($postingDate = $today.format($fmt))\n{\n  'statusCode': 200,\n  'headers': { 'Content-Type': ['application/json'] },\n  'body': '{\"invoiceResponse\": {\"requestID\": \"REQ-2024-INV-0000$rand_int_100\", \"referenceDocumentNumber\": \"FEMAGO-INV-2024-001\", \"invoiceNumber\": \"5100000$rand_int_100\", \"postingDate\": \"$postingDate\", \"return\": [{\"messageType\": \"S\", \"message\": \"Invoice 5100000042 posted successfully.\"}]}}'\n}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

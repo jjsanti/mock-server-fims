@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: Vendor Invoice API
+  description: >
+    API for real-time transmission and processing of vendor invoice data from FEMA GO to BTP and SAP S/4HANA.
+    This API handles invoice initiation, processing, validation, and response transmission.
+  version: 1.2.4
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /CreateInvoices:
+    post:
+      summary: Create and process vendor invoices
+      description: >
+        Receives vendor invoice data from FEMA GO, forwards to SAP S/4HANA for validation, and returns processing results.
+      operationId: createInvoices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceRequest'
+      responses:
+        '200':
+          description: OK. The request was successful and the response contains the requested data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceResponse'
+        '400':
+          description: Bad Request - The request is invalid or cannot be processed.
+        '401':
+          description: Unauthorized - Authentication is required or has failed.
+        '403':
+          description: Forbidden - The client does not have permission to access the resource.
+        '404':
+          description: Not Found - The requested resource could not be found.
+        '409':
+          description: Conflict - The request could not be completed due to a conflict (e.g., duplicate data).
+        '415':
+          description: Unsupported Media Type - The request uses an unsupported media type.
+        '429':
+          description: Too Many Requests - The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: Internal Server Error - The server encountered an unexpected condition.
+        '503':
+          description: Service Unavailable - The server is currently unable to handle the request (e.g., maintenance).
+
+components:
+  schemas:
+    InvoiceRequest:
+      type: object
+      properties:
+        invoiceRequest:
+          type: object
+          properties:
+            documentType:
+              type: string
+              description: Document Type
+              maxLength: 2
+              pattern: '^[A-Za-z0-9]+$'
+            documentDate:
+              type: string
+              description: Document Date (YYYYMMDD)
+              maxLength: 8
+              pattern: '^\d{4}(?:0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$'
+            referenceDocumentNumber:
+              type: string
+              description: Reference Document Number
+              maxLength: 35
+            accountGL:
+              type: array
+              description: General Ledger account line items
+              items:
+                type: object
+                properties:
+                  reservationDocument:
+                    type: string
+                    description: Earmark Document Number
+                    maxLength: 10
+                    pattern: '^\d+$'
+                  reservationDocumentItem:
+                    type: string
+                    description: Earmark Item Number
+                    maxLength: 3
+                    pattern: '^\d+$'
+                  amountDocumentCurrencyGL:
+                    type: string
+                    description: Line-item amount
+                    maxLength: 25
+                    pattern: '^(?=.{1,25}$)-?\d{1,21}\.\d{2}$'
+                required:
+                  - reservationDocument
+                  - reservationDocumentItem
+                  - amountDocumentCurrencyGL
+          required:
+            - documentType
+            - referenceDocumentNumber
+            - accountGL
+      required:
+        - invoiceRequest
+
+    InvoiceResponse:
+      type: object
+      properties:
+        invoiceResponse:
+          type: object
+          properties:
+            requestID:
+              type: string
+              maxLength: 32
+              description: Request ID
+            referenceDocumentNumber:
+              type: string
+              maxLength: 35
+              description: Reference Document Number
+            invoiceNumber:
+              type: string
+              maxLength: 10
+              pattern: '^[A-Za-z0-9]*$'
+              description: Unique invoice number assigned by SAP S/4HANA
+            postingDate:
+              type: string
+              maxLength: 8
+              description: Posted/Processing Date (YYYYMMDD)
+              pattern: '^\d{4}(?:0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$'
+            return:
+              type: array
+              description: List of messages returned from processing
+              items:
+                type: object
+                properties:
+                  messageType:
+                    type: string
+                    maxLength: 1
+                    enum:
+                      - S
+                      - E
+                    description: Response type (success or error)
+                  message:
+                    type: string
+                    maxLength: 220
+                    description: Response message or error details
+                required:
+                  - messageType
+                  - message
+          required:
+            - requestID
+            - return
+
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access

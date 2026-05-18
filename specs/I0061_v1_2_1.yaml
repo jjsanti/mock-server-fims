@@ -1,0 +1,318 @@
+openapi: 3.0.3
+info:
+  title: Budget Allocation API
+  description: |
+    API for FEMA GO to initiate creation or amendment of budget allocations via BTP and SAP S/4HANA. 
+    This API enables posting, validation, and reconciliation of budget allocation documents.
+  version: 1.2.1
+
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /CreateAmendAllocations:
+    post:
+      summary: Create or Amend Budget Allocations
+      description: |
+        Initiates a request for creation or amendment of budget allocations. 
+        Validates data, posts allocations, and returns success or error messages.
+      operationId: createAmendAllocations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createBudgetDocumentRequest'
+      responses:
+        '200':
+          description: OK - The request was successful and the response contains the requested data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createBudgetDocumentResponse'
+        '201':
+          description: Created - The request was successful and a resource was created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createBudgetDocumentResponse'
+        '400':
+          description: Bad Request - The request is invalid or cannot be processed.
+        '401':
+          description: Unauthorized - Authentication is required or has failed.
+        '403':
+          description: Forbidden - The client does not have permission to access the resource.
+        '404':
+          description: Not Found - The requested resource could not be found.
+        '409':
+          description: Conflict - The request could not be completed due to a conflict (e.g., duplicate data).
+        '415':
+          description: Unsupported Media Type - The request uses an unsupported media type.
+        '429':
+          description: Too Many Requests - The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: Internal Server Error - The server encountered an unexpected condition.
+        '503':
+          description: Service Unavailable - The server is currently unable to handle the request (e.g., maintenance).
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access
+
+  schemas:
+    createBudgetDocumentRequest:
+      type: object
+      properties:
+        createBudgetDocumentRequest:
+          type: object
+          properties:
+            headerData:
+              type: object
+              properties:
+                fmArea:
+                  type: string
+                  maxLength: 4
+                  description: Financial Management Area
+                version:
+                  type: string
+                  maxLength: 3
+                  description: Budget Version
+                docDate:
+                  type: string
+                  maxLength: 8
+                  description: Document Date (format YYYYMMDD)
+                postingDate:
+                  type: string
+                  maxLength: 8
+                  description: Posting Date in the Document (format YYYYMMDD)
+                docType:
+                  type: string
+                  maxLength: 4
+                  description: Budget entry document type
+                process:
+                  type: string
+                  maxLength: 4
+                  description: Budgeting Process
+                personResponsible:
+                  type: string
+                  maxLength: 20
+                  description: Person Responsible for Planning/Budgeting
+                headerText:
+                  type: string
+                  maxLength: 50
+                  description: Header Text for Budget Entry Document
+                legis:
+                  type: string
+                  maxLength: 1
+                  description: Type of Legislation
+                cohort:
+                  type: string
+                  maxLength: 4
+                  description: Reporting Year for Cohort
+                textName:
+                  type: string
+                  maxLength: 32
+                  description: Text Name
+                senderFiscYear:
+                  type: string
+                  maxLength: 4
+                  description: Fiscal Year (Sender)
+                senderFund:
+                  type: string
+                  maxLength: 10
+                  description: Fund (Sender)
+                senderBudgetPeriod:
+                  type: string
+                  maxLength: 10
+                  description: Budget Period (Sender)
+                receiverFiscYear:
+                  type: string
+                  maxLength: 4
+                  description: Fiscal Year (Receiver)
+                receiverFund:
+                  type: string
+                  maxLength: 10
+                  description: Fund (Receiver)
+                receiverBudgetPeriod:
+                  type: string
+                  maxLength: 10
+                  description: Budget Period (Receiver)
+              required:
+                - headerText
+                - receiverFund
+            senderItemData:
+              type: array
+              items:
+                type: object
+                properties:
+                  itemNum:
+                    type: string
+                    maxLength: 6
+                    description: Budget entry document line
+                  lineSign:
+                    type: string
+                    maxLength: 1
+                    description: Sign for Line (- sender; + receiver)
+                  budType:
+                    type: string
+                    maxLength: 4
+                    description: Budget Type
+                  fundsCtr:
+                    type: string
+                    maxLength: 16
+                    description: Funds Center
+                  cmmtItem:
+                    type: string
+                    maxLength: 24
+                    description: Commitment Item
+                  funcArea:
+                    type: string
+                    maxLength: 16
+                    description: Functional Area
+                  measure:
+                    type: string
+                    maxLength: 24
+                    description: Funded Program
+                  totalAmount:
+                    type: string
+                    maxLength: 17
+                    description: Budget Amount in Transaction Currency
+                  itemText:
+                    type: string
+                    maxLength: 50
+                    description: Item Text
+                required:
+                  - itemNum
+                  - totalAmount
+            receiverItemData:
+              type: array
+              items:
+                type: object
+                properties:
+                  itemNum:
+                    type: string
+                    maxLength: 6
+                    description: Budget entry document line
+                  lineSign:
+                    type: string
+                    maxLength: 1
+                    description: Sign for Line (- sender; + receiver)
+                  budType:
+                    type: string
+                    maxLength: 4
+                    description: Budget Type
+                  fundsCtr:
+                    type: string
+                    maxLength: 16
+                    description: Funds Center
+                  cmmtItem:
+                    type: string
+                    maxLength: 24
+                    description: Commitment Item
+                  funcArea:
+                    type: string
+                    maxLength: 16
+                    description: Functional Area
+                  measure:
+                    type: string
+                    maxLength: 24
+                    description: Funded Program
+                  totalAmount:
+                    type: string
+                    maxLength: 17
+                    description: Budget Amount in Transaction Currency
+                  itemText:
+                    type: string
+                    maxLength: 50
+                    description: Item Text
+                required:
+                  - itemNum
+                  - fundsCtr
+                  - cmmtItem
+                  - funcArea
+                  - totalAmount
+          required:
+            - headerData
+            - senderItemData
+            - receiverItemData
+      required:
+        - createBudgetDocumentRequest
+
+    createBudgetDocumentResponse:
+      type: object
+      properties:
+        createBudgetDocumentResponse:
+          type: object
+          properties:
+            documentNumber:
+              type: string
+              maxLength: 10
+              description: Budget entry document number
+            itemData:
+              type: array
+              description: Line items returned for the budget document
+              items:
+                type: object
+                properties:
+                  itemNum:
+                    type: string
+                    maxLength: 6
+                    description: Budget entry document line
+                  budType:
+                    type: string
+                    maxLength: 4
+                    description: Budget Type
+                  fund:
+                    type: string
+                    maxLength: 10
+                    description: Fund
+                  fundsCtr:
+                    type: string
+                    maxLength: 16
+                    description: Funds Center
+                  cmmtItem:
+                    type: string
+                    maxLength: 24
+                    description: Commitment Item
+                  funcArea:
+                    type: string
+                    maxLength: 16
+                    description: Functional Area
+                  measure:
+                    type: string
+                    maxLength: 24
+                    description: Funded Program
+                  totalAmount:
+                    type: string
+                    maxLength: 17
+                    description: Budget Amount in Transaction Currency
+                  itemText:
+                    type: string
+                    maxLength: 50
+                    description: Item Text
+                  budgetPeriod:
+                    type: string
+                    maxLength: 10
+                    description: Budget Period
+                  textLine:
+                    type: string
+                    maxLength: 132
+                    description: Text Line
+                  messageType:
+                    type: string
+                    maxLength: 1
+                    description: Message Type
+                  message:
+                    type: string
+                    maxLength: 220
+                    description: Message

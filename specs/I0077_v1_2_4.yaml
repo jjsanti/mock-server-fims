@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: Vendor Validation API
+  description: >
+    API for FEMA GO to validate vendors via BTP and S/4HANA.
+    Returns vendor information or error messages based on S/4HANA validation.
+  version: 1.2.4
+
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /VendorValidation:
+    get:
+      summary: Vendor Validation Query
+      operationId: getVendorValidation
+      description: >
+        Initiates a vendor validation query using UEID (and optionally EFT).
+        Returns vendor data or error message based on S/4HANA validation.
+      parameters:
+        - name: uniqueEntityId
+          in: query
+          description: System for Award Management Unique Entity Identifier
+          required: true
+          schema:
+            type: string
+            maxLength: 12
+            pattern: '^[A-Za-z0-9]+$'
+        - name: eftIndicator
+          in: query
+          description: System for Award Management Electronic Funds Transfer Indicator
+          required: false
+          schema:
+            type: string
+            maxLength: 4
+            pattern: '^[A-Za-z0-9]*$'
+      responses:
+        '200':
+          description: OK - The request was successful and the response contains the requested data or error message.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorValidationResponseBody'
+        '400':
+          description: Bad Request - The request is invalid or cannot be processed.
+        '401':
+          description: Unauthorized - Authentication is required or has failed.
+        '403':
+          description: Forbidden - The client does not have permission to access the resource.
+        '404':
+          description: Not Found - The requested resource could not be found.
+        '409':
+          description: Conflict - The request could not be completed due to a conflict (e.g., duplicate data).
+        '429':
+          description: Too Many Requests - The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: Internal Server Error - The server encountered an unexpected condition.
+        '503':
+          description: Service Unavailable - The server is currently unable to handle the request (e.g., maintenance).
+
+components:
+  schemas:
+    VendorValidationResponseBody:
+      type: object
+      properties:
+        VendorValidationResponse:
+          type: object
+          properties:
+            message:
+              type: object
+              properties:
+                messageType:
+                  type: string
+                  maxLength: 1
+                  description: Message Type ("S" = Success, "E" = Error)
+                  enum: [S, E]
+                message:
+                  type: string
+                  description: Return message
+                  maxLength: 220
+            vendorAccountInfo:
+              type: object
+              properties:
+                item:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      vendorNumber:
+                        type: string
+                        description: Account Number of Supplier. FIMS Vendor number for use on obligations
+                        maxLength: 10
+                        pattern: '^[A-Za-z0-9]*$'
+                      uniqueEntityId:
+                        type: string
+                        description: System for Award Management Unique Entity Identifier
+                        maxLength: 12
+                        pattern: '^[A-Za-z0-9]*$'
+                      eftIndicator:
+                        type: string
+                        description: System for Award Management Electronic Funds Transfer Indicator
+                        maxLength: 4
+                        pattern: '^[A-Za-z0-9]*$'
+                      businessName:
+                        type: string
+                        description: Legal Business Name
+                        maxLength: 150
+                      samStatus:
+                        type: string
+                        description: SAM Vendor Status
+                        maxLength: 10
+                        pattern: '^[A-Za-z]*$'
+                      taxId:
+                        type: string
+                        description: CCR TaxID
+                        maxLength: 9
+                      postalCode:
+                        type: string
+                        description: ZIP/Postal Code
+                        maxLength: 10
+                      bankAccountNumber:
+                        type: string
+                        description: Account Number
+                        maxLength: 30
+                        pattern: '^[A-Za-z0-9]*$'
+                      abaRoutingNumber:
+                        type: string
+                        description: American Bankers Association Routing Number
+                        maxLength: 50
+                        pattern: '^[A-Za-z0-9]*$'
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access

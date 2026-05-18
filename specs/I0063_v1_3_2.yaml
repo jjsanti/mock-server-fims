@@ -1,0 +1,293 @@
+openapi: 3.0.3
+info:
+  title: Amend/Create Obligation API
+  version: 1.3.2
+  description: API to create or amend Earmarked Funds Obligations.
+
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /http/amend_create_obligation_odata:
+    post:
+      summary: Create or amend an Earmarked Funds Obligation
+      operationId: amendCreateObligation
+      requestBody:
+        required: true
+        description: Earmarked Funds obligation header and item details.
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - EarmarkedFundsDocument
+              properties:
+                EarmarkedFundsDocument:
+                  type: object
+                  description: Root container for Earmarked Funds document request.
+                  required:
+                    - EarmarkedFundsDocument_Type
+                  properties:
+                    EarmarkedFundsDocument_Type:
+                      type: array
+                      description: List of Earmarked Funds document headers.
+                      items:
+                        type: object
+                        description: Earmarked Funds document header.
+                        required:
+                          - EarmarkedFundsDocumentType
+                          - EarmarkedFundsDocReference
+                          - EarmarkedFundsHeaderText
+                          - to_EarmarkedFundsDocumentItem
+                        properties:
+                          EmrkdFndsExtDocumentNumber:
+                            type: string
+                            maxLength: 10
+                            description: Document Number for Earmarked Funds (Header). Default system generated if not supplied.
+                          EarmarkedFundsDocumentCategory:
+                            type: string
+                            maxLength: 3
+                            description: Earmarked Funds document category. Default "110".
+                          EarmarkedFundsDocumentType:
+                            type: string
+                            maxLength: 2
+                            description: Document Type for manual document entry. Codes FG = FEMA GO, FT = FAC-TRAX.
+                          CompanyCode:
+                            type: string
+                            maxLength: 4
+                            description: Company Code. Default "7007".
+                          TransactionCurrency:
+                            type: string
+                            maxLength: 5
+                            description: Transaction Currency. Default "USD".
+                          EarmarkedFundsHeaderText:
+                            type: string
+                            maxLength: 50
+                            description: Document Header Text. FEMA GO example MT. MG, etc. FAC-TRAX example Project Category (A, B, C, etc.). Also used to check for duplicates on the IFMIS OB number.
+                          EarmarkedFundsDocReference:
+                            type: string
+                            maxLength: 35
+                            description: Reference 1. FEMA GO Unique ID or FAC-TRAX IFMIS OB number.
+                          ReferenceDocument:
+                            type: string
+                            maxLength: 70
+                            description: Reference 2. FAIN – Federal Award ID Number.
+                          PostingDate:
+                            type: string
+                            format: date-time
+                            maxLength: 23
+                            description: Posting Date in the document in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.sss). Default current date if not supplied.
+                          DocumentDate:
+                            type: string
+                            format: date-time
+                            maxLength: 23
+                            description: Document Date in the document in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.sss). Default current date if not supplied.
+                          AbsoluteExchangeRate:
+                            type: string
+                            maxLength: 9
+                            description: Exchange Rate. Default "1.00000".
+                          to_EarmarkedFundsDocumentItem:
+                            type: object
+                            description: Container for Earmarked Funds document items.
+                            required:
+                              - EarmarkedFundsDocumentItem_Type
+                            properties:
+                              EarmarkedFundsDocumentItem_Type:
+                                type: array
+                                description: List of Earmarked Funds document items (obligation lines).
+                                items:
+                                  type: object
+                                  description: Earmarked Funds document item (obligation line).
+                                  required:
+                                    - EarmarkedFundsDocumentItem
+                                    - Supplier
+                                    - EmrkdFndsAmountInTransCrcy
+                                  properties:
+                                    EarmarkedFundsDocumentItem:
+                                      type: string
+                                      maxLength: 3
+                                      description: Earmarked Funds document item (obligation line number).
+                                    TransactionCurrency:
+                                      type: string
+                                      maxLength: 5
+                                      description: Transaction Currency for the item. Default "USD".
+                                    CostCenter:
+                                      type: string
+                                      maxLength: 10
+                                      description: Cost Center (organization code).
+                                    WBSElementExternalID:
+                                      type: string
+                                      maxLength: 24
+                                      description: Work Breakdown Structure Element (WBS Element) or Project.
+                                    Fund:
+                                      type: string
+                                      maxLength: 10
+                                      description: Fund code.
+                                    BudgetPeriod:
+                                      type: string
+                                      maxLength: 10
+                                      description: Budget Period (similar to Budget Fiscal Year).
+                                    CommitmentItem:
+                                      type: string
+                                      maxLength: 14
+                                      description: Commitment Item (Budget Object Class or BOC).
+                                    FundsCenter:
+                                      type: string
+                                      maxLength: 16
+                                      description: Funds Center.
+                                    FunctionalArea:
+                                      type: string
+                                      maxLength: 16
+                                      description: Functional Area, including legacy Program Code.
+                                    Supplier:
+                                      type: string
+                                      maxLength: 10
+                                      description: Vendor account number.
+                                    DocumentItemText:
+                                      type: string
+                                      maxLength: 50
+                                      description: Item Text.
+                                    PrdcssrFundsReservationDoc:
+                                      type: string
+                                      maxLength: 10
+                                      description: Referenced Funds Reservation (Commitment Document or Purchase Request). Not applicable for FAC-TRAX. For non-Disaster create and amend actions (add new line only), this field must be supplied.
+                                    PrdcssrFundsReservationDocItem:
+                                      type: string
+                                      maxLength: 3
+                                      description: Item in the referenced Funds Reservation or Commitment (Purchase Request Line Number). Not applicable for FAC-TRAX. For non-Disaster create and amend actions (add new line only), this field must be supplied.
+                                    EmrkdFndsAmountInTransCrcy:
+                                      type: string
+                                      maxLength: 15
+                                      description: Total reserved or obligation amount in the transaction currency.
+      responses:
+        '201':
+          description: Created - The request was successful and a resource was created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EarmarkedFundsResponse'
+        '400':
+          description: Bad Request - The request is invalid or cannot be processed.
+        '401':
+          description: Unauthorized - Authentication is required or has failed.
+        '403':
+          description: Forbidden - The client does not have permission to access the resource.
+        '404':
+          description: Not Found - The requested resource could not be found.
+        '409':
+          description: Conflict - The request could not be completed due to a conflict (for example, duplicate data).
+        '415':
+          description: Unsupported Media Type - The request uses an unsupported media type.
+        '429':
+          description: Too Many Requests - The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: Internal Server Error - The server encountered an unexpected condition.
+        '503':
+          description: Service Unavailable - The server is currently unable to handle the request (for example, during maintenance).
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials.
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access.
+
+  schemas:
+    EarmarkedFundsResponse:
+      type: object
+      description: Earmarked Funds document response payload.
+      required:
+        - EarmarkedFundsDocument
+      properties:
+        EarmarkedFundsDocument:
+          type: object
+          required:
+            - EarmarkedFundsDocument_Type
+          properties:
+            EarmarkedFundsDocument_Type:
+              type: object
+              description: Earmarked Funds document header returned by the system.
+              properties:
+                EarmarkedFundsDocument:
+                  type: string
+                  maxLength: 10
+                  description: Document Number for Earmarked Funds (Header).
+                DocumentDate:
+                  type: string
+                  format: date-time
+                  maxLength: 23
+                  description: Document Date in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.sss). Default current date if not supplied.
+                PostingDate:
+                  type: string
+                  format: date-time
+                  maxLength: 23
+                  description: Posting Date in ISO 8601 format (YYYY-MM-DDTHH:MM:SS.sss). Default current date if not supplied.
+                EarmarkedFundsDocumentType:
+                  type: string
+                  maxLength: 3
+                  description: Document Type for manual document entry.
+                EarmarkedFundsHeaderText:
+                  type: string
+                  maxLength: 50
+                  description: Document Header Text.
+                EarmarkedFundsDocReference:
+                  type: string
+                  maxLength: 35
+                  description: Reference 1.
+                to_EarmarkedFundsDocumentItem:
+                  type: object
+                  description: Container for returned Earmarked Funds document item.
+                  properties:
+                    EarmarkedFundsDocumentItem_Type:
+                      type: array
+                      description: Returned Earmarked Funds document item details.
+                      items:
+                        type: object
+                        properties:
+                          PrdcssrFundsReservationDocItem:
+                            type: string
+                            maxLength: 3
+                            description: Earmarked Funds document item number for the referenced commitment line.
+                          CommitmentItem:
+                            type: string
+                            maxLength: 14
+                            description: Commitment Item.
+                          FundsCenter:
+                            type: string
+                            maxLength: 16
+                            description: Funds Center.
+                          Fund:
+                            type: string
+                            maxLength: 10
+                            description: Fund code.
+                          FunctionalArea:
+                            type: string
+                            maxLength: 16
+                            description: Functional Area.
+                          GrantID:
+                            type: string
+                            maxLength: 20
+                            description: Grant identifier.
+                          BudgetPeriod:
+                            type: string
+                            maxLength: 10
+                            description: Budget Period.
+                          EmrkdFndsAmountInTransCrcy:
+                            type: string
+                            maxLength: 13
+                            description: Amount in transaction currency returned for the earmarked funds item.
+                          DocumentItemText:
+                            type: string
+                            maxLength: 50
+                            description: Item Text.
+                          EmrkdFndsItmIsCompleted:
+                            type: string
+                            maxLength: 1
+                            description: Completion indicator for the earmarked funds item.

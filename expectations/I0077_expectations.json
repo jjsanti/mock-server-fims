@@ -1,0 +1,279 @@
+[
+  {
+    "id": "I0077-not-found-200E",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "NOTFOUND00001"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"VendorValidationResponse\": {\"message\": {\"messageType\": \"E\", \"message\": \"Vendor NOTFOUND00001 not found or not active in SAP S/4HANA.\"}, \"vendorAccountInfo\": {\"item\": []}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-eft-not-found-200E",
+    "priority": 8,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "ABC123DEF456"
+        ],
+        "eftIndicator": [
+          "NOEFT"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"VendorValidationResponse\": {\"message\": {\"messageType\": \"E\", \"message\": \"Vendor ABC123DEF456 found but EFT indicator 'NOEFT' has no matching record.\"}, \"vendorAccountInfo\": {\"item\": []}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "INVALID--BAD!!"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'uniqueEntityId' required, alphanumeric (^[A-Za-z0-9]+$), max 12 chars. 'eftIndicator' alphanumeric, max 4 chars.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /VendorValidation.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /VendorValidation/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-conflict-409",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "CONFLICT0001"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 409,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict for UEID CONFLICT0001. Duplicate vendor records may exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "RATELIMIT001"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "ERROR500XXXX"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/VendorValidation",
+      "queryStringParameters": {
+        "uniqueEntityId": [
+          "MAINTAIN0503"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0077-success-200",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0077_v1_2_4.yaml",
+      "operationId": "getVendorValidation"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"VendorValidationResponse\": {\"message\": {\"messageType\": \"S\", \"message\": \"Vendor validated successfully.\"}, \"vendorAccountInfo\": {\"item\": [{\"vendorNumber\": \"VENDOR0001\", \"uniqueEntityId\": \"ABC123DEF456\", \"eftIndicator\": \"ACH1\", \"businessName\": \"Acme Disaster Recovery Services LLC\", \"samStatus\": \"Active\", \"taxId\": \"123456789\", \"postalCode\": \"20001-1234\", \"bankAccountNumber\": \"XXXXXX7890\", \"abaRoutingNumber\": \"XXXXXXXXX01\"}]}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

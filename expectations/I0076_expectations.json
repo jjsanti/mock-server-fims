@@ -1,0 +1,294 @@
+[
+  {
+    "id": "I0076-no-records-200E",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "NOTFOUND"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"RecoupmentStatusRecords\": [], \"returnCode\": \"E\", \"numberOfRecords\": 0}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-max-exceeded-200M",
+    "priority": 8,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "MAXRECORDS"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"RecoupmentStatusRecords\": [], \"returnCode\": \"M\", \"numberOfRecords\": 0}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "INVALID"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'documentType' required, max 2 chars. Check referenceDocumentNumber(35), dateFrom/dateTo(YYYYMMDD), timeFrom/timeTo(HHMMSS).\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /RecoupmentCollectionStatus.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /RecoupmentCollectionStatus/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-conflict-409",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "CONFLICT-409"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 409,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected in SAP S/4HANA during recoupment status query.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "RATE-LIMIT-429"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "ERROR-500"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/RecoupmentCollectionStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "referenceDocumentNumber": [
+          "MAINTENANCE-503"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0076-success-200",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0076_v1_2_1.yaml",
+      "operationId": "getRecoupmentCollectionStatus"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"RecoupmentStatusRecords\": [{\"referenceDocumentNumber\": \"FEMAGO-RECOUP-2024-00001\", \"earmarkedFundsDocument\": \"0100000042\", \"earmarkedFundsItem\": \"001\", \"paymentDocument\": \"1500000042\", \"paymentScheduleNumber\": \"SCH-20240115\", \"commitmentItem\": \"491000\", \"checkNumber\": \"CHK2024000042\", \"probablePaymentDate\": \"20240215\", \"paymentCurrencyAmount\": \"15000.00\", \"principalAmount\": \"12500.00\"}], \"returnCode\": \"S\", \"numberOfRecords\": 1}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

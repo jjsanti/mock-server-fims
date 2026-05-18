@@ -1,0 +1,263 @@
+openapi: 3.0.3
+info:
+  title: FEMA GO Obligation Lookup API
+  description: >
+    API for real-time obligation data lookup between FEMA GO and SAP S/4HANA via SAP BTP.
+  version: "1.1.4"
+
+servers:
+  - url: http://localhost:1080
+    description: FEMA GO – SAP BTP Runtime (Development)
+
+security:
+  - oauth2: []
+
+tags:
+  - name: ObligationLookup
+    description: Operations related to obligation lookups from FEMA GO to SAP S/4HANA.
+
+paths:
+  /http/ObligationlookUp:
+    get:
+      tags:
+        - ObligationLookup
+      operationId: getObligationDetails
+      summary: Lookup obligation details
+      description: >
+        Initiates a real-time obligation lookup request from FEMA GO to SAP S/4HANA via SAP BTP.
+
+        The service queries obligation data based on the provided reference document
+        number and optional line item and funding attributes. The response contains
+        obligation details to support user validation and further processing in FEMA GO.
+      parameters:
+        - name: referenceDocumentNumber
+          in: query
+          description: >
+            Reference Document Number.
+
+            Typically the source document used to derive the obligation (e.g. purchase order).
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+
+        - name: referenceItem
+          in: query
+          description: Reference Document Item Number
+          required: false
+          schema:
+            type: string
+            maxLength: 5
+
+        - name: reference
+          in: query
+          description: Obligation ID
+          required: false
+          schema:
+            type: string
+            maxLength: 35
+
+        - name: fundsCenter
+          in: query
+          description: Funds Center
+          required: false
+          schema:
+            type: string
+            maxLength: 16
+
+        - name: fund
+          in: query
+          description: Fund code associated with the obligation.
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+
+        - name: commitmentItem
+          in: query
+          description: Commitment Item
+          required: false
+          schema:
+            type: string
+            maxLength: 24
+
+        - name: functionalArea
+          in: query
+          description: Functional Area
+          required: false
+          schema:
+            type: string
+            maxLength: 16
+
+        - name: fundedProgram
+          in: query
+          description: Funded Program
+          required: false
+          schema:
+            type: string
+            maxLength: 24
+
+        - name: budgetPeriod
+          in: query
+          description: Budget Period
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+
+        - name: supplier
+          in: query
+          description: Supplier identifier associated with the obligation.
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+
+      responses:
+        "200":
+          description: >
+            OK. The request was successful and the response contains the requested obligation data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ObligationLookupEnvelope"
+
+        "400":
+          description: >
+            Bad Request. The request is invalid or cannot be processed.
+
+        "401":
+          description: >
+            Unauthorized. Authentication failed or was not provided.
+
+            Typically occurs when x-api-key or x-api-secret is missing or invalid.
+
+        "403":
+          description: >
+            Forbidden. The client is authenticated but does not have permission
+            to access this resource or operation.
+
+        "404":
+          description: >
+            Not Found. The requested resource or underlying service endpoint could
+            not be found.
+
+        "429":
+          description: >
+            Too Many Requests. The client has sent too many requests in a given
+            amount of time (rate limit exceeded).
+
+        "500":
+          description: >
+            Internal Server Error. The server encountered an unexpected condition
+            that prevented it from fulfilling the request.
+
+        "503":
+          description: >
+            Service Unavailable. The server is currently unable to handle the request,
+            for example due to maintenance or temporary overload.
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access
+
+  schemas:
+    ObligationLookupEnvelope:
+      type: object
+      description: Root envelope for the obligation lookup response, including status.
+      properties:
+        obligationLookupResponse:
+          type: object
+          description: Container for the obligation lookup result set.
+          properties:
+            obligations:
+              type: array
+              description: List of obligations returned from SAP S/4HANA.
+              items:
+                type: object
+                description: Detailed information about a single obligation record returned from SAP S/4HANA
+                properties:
+                  referenceDocumentNumber:
+                    type: string
+                    maxLength: 10
+                    description: Predecessor Document Number in SAP
+                  referenceItemNumber:
+                    type: string
+                    maxLength: 5
+                    description: Predecessor Document Item Number in SAP
+                  reference:
+                    type: string
+                    maxLength: 35
+                    description: Obligation ID
+                  postingDate:
+                    type: string
+                    maxLength: 8
+                    description: Posting Date of the obligation (YYYYMMDD)
+                  obligationAmount:
+                    type: string
+                    maxLength: 13
+                    description: Obligation Amount
+                  openAmount:
+                    type: string
+                    maxLength: 13
+                    description: Open balance of the obligation
+                  fundsCenter:
+                    type: string
+                    maxLength: 16
+                    description: Funds Center responsible for the obligation
+                  fund:
+                    type: string
+                    maxLength: 10
+                    description: Fund used to finance the obligation
+                  commitmentItem:
+                    type: string
+                    maxLength: 24
+                    description: >
+                      Commitment Item representing the budget structure element
+                      tied to the obligation
+                  functionalArea:
+                    type: string
+                    maxLength: 16
+                    description: >
+                      Functional Area indicating the program or activity
+                      associated with the obligation
+                  fundedProgram:
+                    type: string
+                    maxLength: 24
+                    description: >
+                      Funded Program identifier associated with the obligation
+                  budgetPeriod:
+                    type: string
+                    maxLength: 10
+                    description: Budget Period in which the obligation falls
+                  supplier:
+                    type: string
+                    maxLength: 10
+                    description: >
+                      Supplier identifier associated with the obligation
+                required:
+                  - postingDate
+                  - obligationAmount
+                  - openAmount
+        status:
+          type: object
+          description: Status information for the obligation lookup response.
+          properties:
+            messageType:
+              type: string
+              description: Type or category of the message (e.g., INFO, ERROR).
+            messageText:
+              type: string
+              description: Descriptive status or error message.
+          required:
+            - messageType
+            - messageText
+      required:
+        - status

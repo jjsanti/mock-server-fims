@@ -1,0 +1,29 @@
+services:
+  mockserver:
+    image: mockserver/mockserver:5.15.0
+    container_name: fims-mockserver
+    ports:
+      - "1080:1080"
+    volumes:
+      - ./specs:/opt/mockserver/specs:ro
+    environment:
+      MOCKSERVER_LOG_LEVEL: WARN
+      MOCKSERVER_SERVER_PORT: 1080
+    healthcheck:
+      test: ["NONE"]
+    restart: unless-stopped
+
+  mock-initializer:
+    image: alpine:3.19
+    container_name: fims-mock-initializer
+    depends_on:
+      - mockserver
+    volumes:
+      - ./specs:/specs:ro
+      - ./expectations:/expectations:ro
+      - ./init/load-mocks.sh:/load-mocks.sh:ro
+    environment:
+      MOCKSERVER_HOST: mockserver
+      MOCKSERVER_PORT: 1080
+    command: ["/bin/sh", "-c", "apk add --no-cache curl jq >/dev/null 2>&1 && sh /load-mocks.sh"]
+    restart: "no"

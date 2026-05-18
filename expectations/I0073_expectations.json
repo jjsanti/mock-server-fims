@@ -1,0 +1,226 @@
+[
+  {
+    "id": "I0073-not-found-200E",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "queryStringParameters": {
+        "reference": [
+          "NOTFOUND"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"obligationLookupResponse\": {\"obligations\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No obligation data found for the specified parameters.\"}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "TOOLONGVALUE12345"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Query parameters exceed max length: referenceDocumentNumber(10), referenceItem(5), reference(35), fundsCenter(16), fund(10).\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /http/ObligationlookUp.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /http/ObligationlookUp/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "queryStringParameters": {
+        "reference": [
+          "RATE-LIMIT-429"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "queryStringParameters": {
+        "reference": [
+          "ERROR-500"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/http/ObligationlookUp",
+      "queryStringParameters": {
+        "reference": [
+          "MAINTENANCE-503"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0073-success-200",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0073_v1_1_4.yaml",
+      "operationId": "getObligationDetails"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"obligationLookupResponse\": {\"obligations\": [{\"referenceDocumentNumber\": \"4500000042\", \"referenceItemNumber\": \"00001\", \"reference\": \"FEMAGO-2024-OBL-001\", \"postingDate\": \"20240115\", \"obligationAmount\": \"500000.00\", \"openAmount\": \"350000.00\", \"fundsCenter\": \"FEMAHQ0001\", \"fund\": \"2760110BDR\", \"commitmentItem\": \"491000\", \"functionalArea\": \"BSEM-DRF-000000\", \"fundedProgram\": \"DR-2024-001-00001\", \"budgetPeriod\": \"2024\", \"supplier\": \"VENDOR0001\"}], \"status\": {\"messageType\": \"S\", \"messageText\": \"Obligation data retrieved successfully.\"}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]
