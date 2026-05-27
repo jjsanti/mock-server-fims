@@ -347,6 +347,10 @@ curl -s "http://localhost:1080/CommitmentLookUp?referenceDocumentNumber=50300000
 ## I0068 — Vendor Invoice  `POST /CreateInvoices`
 
 ### 200 S — Success (any valid body)
+
+> The response `referenceDocumentNumber` is dynamically echoed from the request — whatever value you send is returned in the response.
+> `invoiceNumber` is a randomly generated 10-character alphanumeric value (e.g. `FBAC8F5950`) and is also reflected in the `return[].message` field.
+
 ```bash
 curl -s -X POST http://localhost:1080/CreateInvoices \
   -H "Content-Type: application/json" \
