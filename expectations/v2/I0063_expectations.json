@@ -1,0 +1,291 @@
+[
+  {
+    "id": "I0063-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "EarmarkedFundsDocument": {
+            "EarmarkedFundsDocument_Type": [
+              {
+                "EarmarkedFundsDocReference": "INVALID-REQUEST-400"
+              }
+            ]
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Required fields missing: EarmarkedFundsDocumentType, EarmarkedFundsDocReference, EarmarkedFundsHeaderText, item fields Supplier and EmrkdFndsAmountInTransCrcy.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /http/amend_create_obligation_odata.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"POST /http/amend_create_obligation_odata/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-conflict-409",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "EarmarkedFundsDocument": {
+            "EarmarkedFundsDocument_Type": [
+              {
+                "EarmarkedFundsDocReference": "DUPLICATE-CONFLICT-409"
+              }
+            ]
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 409,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Earmarked Funds document with same reference already exists.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-unsup-media-415",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "headers": {
+        "Content-Type": [
+          "application/xml"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 415,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 415, \"error\": \"Unsupported Media Type\", \"message\": \"Content-Type 'application/xml' not supported. Use application/json.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "EarmarkedFundsDocument": {
+            "EarmarkedFundsDocument_Type": [
+              {
+                "EarmarkedFundsDocReference": "RATE-LIMIT-429"
+              }
+            ]
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "EarmarkedFundsDocument": {
+            "EarmarkedFundsDocument_Type": [
+              {
+                "EarmarkedFundsDocReference": "ERROR-500"
+              }
+            ]
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/http/amend_create_obligation_odata",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "EarmarkedFundsDocument": {
+            "EarmarkedFundsDocument_Type": [
+              {
+                "EarmarkedFundsDocReference": "MAINTENANCE-503"
+              }
+            ]
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0063-success-201",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0063_v1_3_2.yaml",
+      "operationId": "amendCreateObligation"
+    },
+    "httpResponse": {
+      "statusCode": 201,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"EarmarkedFundsDocument\": {\"EarmarkedFundsDocument_Type\": {\"EarmarkedFundsDocument\": \"0100000042\", \"DocumentDate\": \"2024-01-15T00:00:00.000\", \"PostingDate\": \"2024-01-15T00:00:00.000\", \"EarmarkedFundsDocumentType\": \"FG\", \"EarmarkedFundsHeaderText\": \"MT\", \"EarmarkedFundsDocReference\": \"FEMAGO-2024-001-REF\", \"to_EarmarkedFundsDocumentItem\": {\"EarmarkedFundsDocumentItem_Type\": [{\"PrdcssrFundsReservationDocItem\": \"001\", \"CommitmentItem\": \"491000\", \"FundsCenter\": \"FEMAHQ0001\", \"Fund\": \"2760110BDR\", \"FunctionalArea\": \"BSEM-DRF-000000\", \"BudgetPeriod\": \"2024\", \"EmrkdFndsAmountInTransCrcy\": \"500000.00\", \"EmrkdFndsItmIsCompleted\": \"X\"}]}}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

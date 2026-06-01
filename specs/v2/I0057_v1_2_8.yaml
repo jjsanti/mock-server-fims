@@ -1,0 +1,205 @@
+openapi: 3.0.3
+
+info:
+  title: Accounting Line Information API
+  version: "1.2.8"
+  description: |
+    API for validating or selecting Accounting Classification Code Structure (ACCS) accounting line from SAP S/4HANA.
+
+    - One accounting line is validated per request.
+    - All ACCS fields are passed as HTTP query parameters (no JSON request body).
+    - The API is synchronous and returns validation results in real time and potentially multiple matches to the partial keys if necessary.
+
+    Response semantics:
+    - HTTP 200 with messageType = "S": The ACCS element(s) are valid in SAP S/4HANA.
+    - HTTP 200 with messageType = "E": The ACCS element(s) failed business validation
+      (e.g., not found or invalid combination) – details provided in RETURN.
+    - HTTP 4xx/5xx with ErrorResponse: Technical or protocol errors
+      (authentication, authorization, malformed request, server error, etc.).
+
+servers:
+  - url: http://localhost:1080
+    description: Development environment
+
+security:
+  - oauth2: []
+
+tags:
+  - name: AccountingLineValidation
+    description: Validate ACCS accounting line information against SAP S/4HANA
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access
+
+  schemas:
+    AccountInfoResponse:
+      type: object
+      description: Wrapper object for business-level validation outcome, matching new JSON structure.
+      properties:
+        accountInfoResponse:
+          type: object
+          properties:
+            messageType:
+              type: string
+              maxLength: 1
+              description: Message Type ("S" = Success, "E" = Error)
+              enum: [S, E]
+              example: "S"
+            returnMessage:
+              type: string
+              description: Message describing the validation outcome.
+              example: "Accounting Line Master Data elements validated successfully"
+            fundBudgetPeriods:
+              type: array
+              description: List of Fund codes with corresponding Budget Periods (Budget Fiscal Year)
+              items:
+                type: object
+                properties:
+                  fund:
+                    type: string
+                    maxLength: 10
+                    pattern: '^[A-Za-z0-9]*$'
+                    description: Fund Code
+                    example: "2760110BDR"
+                  budgetPeriod:
+                    type: string
+                    maxLength: 10
+                    pattern: '^[A-Za-z0-9]*$'
+                    description: Budget Period (Budget Fiscal Year)
+            commitmentItems:
+              type: array
+              description: List of Commitment Items (BOC)
+              items:
+                type: object
+                properties:
+                  commitmentItem:
+                    type: string
+                    maxLength: 24
+                    pattern: '^[A-Za-z0-9]*$'
+                    description: Commitment Item (BOC)
+            functionalAreas:
+              type: array
+              description: List of Functional Areas (PPA/Program Code)
+              items:
+                type: object
+                properties:
+                  functionalArea:
+                    type: string
+                    maxLength: 16
+                    description: Functional Area (PPA/Program Code)
+            fundCenters:
+              type: array
+              description: List of Funds Centers (Org Code)
+              items:
+                type: object
+                properties:
+                  fundCenter:
+                    type: string
+                    maxLength: 16
+                    pattern: '^[A-Za-z0-9]*$'
+                    description: Funds Center (Org Code)
+            wbsElements:
+              type: array
+              description: List of WBS Elements (Program Code)
+              items:
+                type: object
+                properties:
+                  wbsElement:
+                    type: string
+                    maxLength: 24
+                    description: WBS Element (Program Code)
+          required:
+            - messageType
+            - returnMessage
+      required:
+        - accountInfoResponse
+
+paths:
+  /AccountingLine:
+    get:
+      tags:
+        - AccountingLineValidation
+      summary: Validate ACCS accounting line information in FEMA GO against SAP S/4HANA
+      description: Validate or query ACCS data
+      operationId: validateAccountingLine
+      parameters:
+        - name: fund
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+            pattern: '^[A-Za-z0-9*]*$'
+          description: Fund Code
+        - name: budgetPeriod
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 10
+            pattern: '^[A-Za-z0-9*]*$'
+          description: Budget Period (Budget Fiscal Year)
+        - name: fundCenter
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 16
+            pattern: '^[A-Za-z0-9*]*$'
+          description: Funds Center (Org Code)
+        - name: functionalArea
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 16
+          description: Functional Area (PPA/Program Code)
+        - name: wbsElement
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 24
+          description: WBS Element (Program Code)
+        - name: commitmentItem
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 24
+            pattern: '^[A-Za-z0-9*]*$'
+          description: Commitment Item (BOC)
+      responses:
+        "200":
+          description: Business-level validation outcome in new structure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountInfoResponse'
+
+        "400":
+          description: Bad Request – malformed request or invalid parameter format.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountInfoResponse'
+
+        "401":
+          description: Unauthorized – authentication required or failed.
+
+        "403":
+          description: Forbidden – client is authenticated but not authorized.
+
+        "404":
+          description: Not Found – endpoint not found or incorrectly configured URL.
+
+        "500":
+          description: Internal Server Error – unexpected error in SAP BTP or SAP S/4HANA.

@@ -24,7 +24,7 @@
           "application/json"
         ]
       },
-      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000043\", \"itemData\": [{\"itemNum\": \"000001\", \"budType\": \"0100\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"measure\": \"DR-2024-002-00001\", \"totalAmount\": \"1000000.00\", \"itemText\": \"New budget document created\", \"budgetPeriod\": \"2024\", \"messageType\": \"S\", \"message\": \"Budget document created successfully\"}]}}"
+      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000043\", \"documentType\": \"BT\", \"itemData\": [{\"lineItem\": \"000001\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"fundedProgram\": \"DR-2024-002-00001\", \"amount\": \"1000000.00\", \"budgetPeriod\": \"2024\", \"postingDate\": \"20260601\", \"fiscalYear\": \"2026\"}], \"returnMessages\": [{\"messageType\": \"S\", \"message\": \"Budget document created successfully\"}]}}"
     },
     "times": {
       "unlimited": true
@@ -55,7 +55,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Request body invalid. Check required fields: headerData.headerText, headerData.receiverFund, senderItemData, receiverItemData.\"}"
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Request body invalid. Check required fields: headerData.headerText, headerData.receiverFund, headerData.receiverBudgetPeriod, senderItemData (with fundsCtr, cmmtItem, funcArea), receiverItemData.\"}"
     },
     "times": {
       "unlimited": true
@@ -293,7 +293,7 @@
     "id": "I0061-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0061_v1_2_1.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0061_v1_2_4.yaml",
       "operationId": "createAmendAllocations"
     },
     "httpResponse": {
@@ -303,7 +303,7 @@
           "application/json"
         ]
       },
-      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000042\", \"itemData\": [{\"itemNum\": \"000001\", \"budType\": \"0100\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"measure\": \"DR-2024-001-00001\", \"totalAmount\": \"5000000.00\", \"itemText\": \"Budget allocation posted successfully\", \"budgetPeriod\": \"2024\", \"messageType\": \"S\", \"message\": \"Budget line item posted successfully\"}]}}"
+      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000042\", \"documentType\": \"BT\", \"itemData\": [{\"lineItem\": \"000001\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"fundedProgram\": \"DR-2024-001-00001\", \"amount\": \"5000000.00\", \"budgetPeriod\": \"2024\", \"postingDate\": \"20260601\", \"fiscalYear\": \"2026\"}], \"returnMessages\": [{\"messageType\": \"S\", \"message\": \"Budget allocation posted successfully\"}]}}"
     },
     "times": {
       "unlimited": true

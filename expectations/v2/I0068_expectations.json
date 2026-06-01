@@ -281,7 +281,7 @@
     "id": "I0068-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0068_v1_2_4.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0068_v1_2_6.yaml",
       "operationId": "createInvoices"
     },
     "httpResponseTemplate": {

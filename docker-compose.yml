@@ -19,11 +19,11 @@ services:
     depends_on:
       - mockserver
     volumes:
-      - ./specs:/specs:ro
       - ./expectations:/expectations:ro
       - ./init/load-mocks.sh:/load-mocks.sh:ro
     environment:
       MOCKSERVER_HOST: mockserver
       MOCKSERVER_PORT: 1080
+      EXPECTATIONS_DIR: /expectations/v1  # /expectations/v1 or /expectations/v2
     command: ["/bin/sh", "-c", "apk add --no-cache curl jq >/dev/null 2>&1 && sh /load-mocks.sh"]
     restart: "no"

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "I0064-not-found-data-200E",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "0000000000"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"commitmentLookupResponse\": {\"commitments\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No commitment data found for the provided parameters.\"}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "BADREQUEST"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'referenceDocumentNumber' must be numeric (pattern: ^\\\\d+$), max 10 chars.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-unauthorized-401",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-forbidden-403",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /CommitmentLookUp.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-not-found-404",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /CommitmentLookUp/unknown does not exist.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-conflict-409",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "9999999999"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 409,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected for reference document 9999999999.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-rate-limit-429",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "4294967295"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 429,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "60"
+        ]
+      },
+      "body": "{\"status\": 429, \"error\": \"Too Many Requests\", \"message\": \"Rate limit exceeded. Retry after 60 seconds.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-server-error-500",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "5000000000"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-unavailable-503",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/CommitmentLookUp",
+      "queryStringParameters": {
+        "referenceDocumentNumber": [
+          "5030000000"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 503,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "Retry-After": [
+          "300"
+        ]
+      },
+      "body": "{\"status\": 503, \"error\": \"Service Unavailable\", \"message\": \"SAP BTP service temporarily unavailable.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0064-success-200",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v1/I0064_v1_0_0.yaml",
+      "operationId": "getCommitmentLookUp"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"commitmentLookupResponse\": {\"commitments\": [{\"referenceDocumentNumber\": \"4500000042\", \"referenceDocumentItem\": \"00001\", \"postingDate\": \"20240115\", \"commitmentAmount\": \"500000.00\", \"openAmount\": \"350000.00\", \"fundsCenter\": \"FEMAHQ0001\", \"fund\": \"2760110BDR\", \"commitmentItem\": \"491000\", \"functionalArea\": \"BSEM-DRF-000000\", \"fundedProgram\": \"DR-2024-001-00001\", \"budgetPeriod\": \"2024\", \"supplier\": \"VENDOR0001\"}], \"status\": {\"messageType\": \"S\", \"messageText\": \"Commitment data retrieved successfully.\"}}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

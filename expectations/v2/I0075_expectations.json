@@ -1,13 +1,16 @@
 [
   {
-    "id": "I0064-not-found-data-200E",
+    "id": "I0075-no-records-200E",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "0000000000"
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "NOTFOUND"
         ]
       }
     },
@@ -18,21 +21,49 @@
           "application/json"
         ]
       },
-      "body": "{\"commitmentLookupResponse\": {\"commitments\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No commitment data found for the provided parameters.\"}}}"
+      "body": "{\"paymentStatusResult\": {\"returnCode\": \"E\", \"numberOfRecords\": 0, \"PaymentStatusRecords\": []}}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0064-bad-request-400",
+    "id": "I0075-max-exceeded-200M",
+    "priority": 8,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/PaymentStatus",
+      "queryStringParameters": {
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "MAXRECORDS"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"paymentStatusResult\": {\"returnCode\": \"M\", \"numberOfRecords\": 0, \"PaymentStatusRecords\": []}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0075-bad-request-400",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "BADREQUEST"
+        "documentType": [
+          "INVALID"
         ]
       }
     },
@@ -43,18 +74,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'referenceDocumentNumber' must be numeric (pattern: ^\\\\d+$), max 10 chars.\"}"
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'documentType' required, max 2 chars. Check invoiceNumber(10), dateFrom/dateTo(YYYYMMDD), timeFrom/timeTo(HHMMSS).\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0064-unauthorized-401",
+    "id": "I0075-unauthorized-401",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "headers": {
         "Authorization": [
           "Bearer invalid-token"
@@ -78,11 +109,11 @@
     }
   },
   {
-    "id": "I0064-forbidden-403",
+    "id": "I0075-forbidden-403",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "headers": {
         "Authorization": [
           "Bearer forbidden-token"
@@ -96,18 +127,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /CommitmentLookUp.\"}"
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /PaymentStatus.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0064-not-found-404",
+    "id": "I0075-not-found-404",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp/unknown"
+      "path": "/PaymentStatus/unknown"
     },
     "httpResponse": {
       "statusCode": 404,
@@ -116,21 +147,24 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /CommitmentLookUp/unknown does not exist.\"}"
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /PaymentStatus/unknown does not exist.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0064-conflict-409",
+    "id": "I0075-conflict-409",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "9999999999"
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "CONFLICT409"
         ]
       }
     },
@@ -141,21 +175,24 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected for reference document 9999999999.\"}"
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected during payment status query.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0064-rate-limit-429",
+    "id": "I0075-rate-limit-429",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "4294967295"
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "RATELIMIT"
         ]
       }
     },
@@ -176,14 +213,17 @@
     }
   },
   {
-    "id": "I0064-server-error-500",
+    "id": "I0075-server-error-500",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "5000000000"
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "ERROR500"
         ]
       }
     },
@@ -201,14 +241,17 @@
     }
   },
   {
-    "id": "I0064-unavailable-503",
+    "id": "I0075-unavailable-503",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/CommitmentLookUp",
+      "path": "/PaymentStatus",
       "queryStringParameters": {
-        "referenceDocumentNumber": [
-          "5030000000"
+        "documentType": [
+          "FG"
+        ],
+        "invoiceNumber": [
+          "MAINTAIN503"
         ]
       }
     },
@@ -229,11 +272,11 @@
     }
   },
   {
-    "id": "I0064-success-200",
+    "id": "I0075-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0064_v1_0_0.yaml",
-      "operationId": "getCommitmentLookUp"
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0075_v1_2_3.yaml",
+      "operationId": "queryPaymentStatus"
     },
     "httpResponse": {
       "statusCode": 200,
@@ -242,7 +285,7 @@
           "application/json"
         ]
       },
-      "body": "{\"commitmentLookupResponse\": {\"commitments\": [{\"referenceDocumentNumber\": \"4500000042\", \"referenceDocumentItem\": \"00001\", \"postingDate\": \"20240115\", \"commitmentAmount\": \"500000.00\", \"openAmount\": \"350000.00\", \"fundsCenter\": \"FEMAHQ0001\", \"fund\": \"2760110BDR\", \"commitmentItem\": \"491000\", \"functionalArea\": \"BSEM-DRF-000000\", \"fundedProgram\": \"DR-2024-001-00001\", \"budgetPeriod\": \"2024\", \"supplier\": \"VENDOR0001\"}], \"status\": {\"messageType\": \"S\", \"messageText\": \"Commitment data retrieved successfully.\"}}}"
+      "body": "{\"paymentStatusResult\": {\"returnCode\": \"S\", \"numberOfRecords\": 2, \"PaymentStatusRecords\": [{\"invoiceNumber\": \"5100000042\", \"referenceNumber\": \"FEMAGO-SR-2024-00001\", \"scheduleNumber\": \"SCH-20240115\", \"statusCode\": \"Posted\", \"statusMessage\": \"Payment posted. EFT transfer initiated.\", \"statusDate\": \"20240115\", \"statusTime\": \"093045\", \"cancellationID\": \"\", \"eftTraceNumber\": \"2024011509304501\"}, {\"invoiceNumber\": \"5100000043\", \"referenceNumber\": \"FEMAGO-SR-2024-00002\", \"scheduleNumber\": \"SCH-20240116\", \"statusCode\": \"Cancelled\", \"statusMessage\": \"Payment cancelled at vendor request.\", \"statusDate\": \"20240116\", \"statusTime\": \"140000\", \"cancellationID\": \"CAN2024001\", \"eftTraceNumber\": \"\"}]}}"
     },
     "times": {
       "unlimited": true

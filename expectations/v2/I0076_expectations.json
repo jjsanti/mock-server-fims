@@ -1,15 +1,15 @@
 [
   {
-    "id": "I0075-no-records-200E",
+    "id": "I0076-no-records-200E",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
+        "referenceDocumentNumber": [
           "NOTFOUND"
         ]
       }
@@ -21,23 +21,23 @@
           "application/json"
         ]
       },
-      "body": "{\"paymentStatusResult\": {\"returnCode\": \"E\", \"numberOfRecords\": 0, \"PaymentStatusRecords\": []}}"
+      "body": "{\"RecoupmentStatusRecords\": [], \"returnCode\": \"E\", \"numberOfRecords\": 0}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-max-exceeded-200M",
+    "id": "I0076-max-exceeded-200M",
     "priority": 8,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
+        "referenceDocumentNumber": [
           "MAXRECORDS"
         ]
       }
@@ -49,18 +49,18 @@
           "application/json"
         ]
       },
-      "body": "{\"paymentStatusResult\": {\"returnCode\": \"M\", \"numberOfRecords\": 0, \"PaymentStatusRecords\": []}}"
+      "body": "{\"RecoupmentStatusRecords\": [], \"returnCode\": \"M\", \"numberOfRecords\": 0}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-bad-request-400",
+    "id": "I0076-bad-request-400",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "INVALID"
@@ -74,18 +74,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'documentType' required, max 2 chars. Check invoiceNumber(10), dateFrom/dateTo(YYYYMMDD), timeFrom/timeTo(HHMMSS).\"}"
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"'documentType' required, max 2 chars. Check referenceDocumentNumber(35), dateFrom/dateTo(YYYYMMDD), timeFrom/timeTo(HHMMSS).\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-unauthorized-401",
+    "id": "I0076-unauthorized-401",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "headers": {
         "Authorization": [
           "Bearer invalid-token"
@@ -109,11 +109,11 @@
     }
   },
   {
-    "id": "I0075-forbidden-403",
+    "id": "I0076-forbidden-403",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "headers": {
         "Authorization": [
           "Bearer forbidden-token"
@@ -127,18 +127,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /PaymentStatus.\"}"
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /RecoupmentCollectionStatus.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-not-found-404",
+    "id": "I0076-not-found-404",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus/unknown"
+      "path": "/RecoupmentCollectionStatus/unknown"
     },
     "httpResponse": {
       "statusCode": 404,
@@ -147,24 +147,24 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /PaymentStatus/unknown does not exist.\"}"
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"GET /RecoupmentCollectionStatus/unknown does not exist.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-conflict-409",
+    "id": "I0076-conflict-409",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
-          "CONFLICT409"
+        "referenceDocumentNumber": [
+          "CONFLICT-409"
         ]
       }
     },
@@ -175,24 +175,24 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected during payment status query.\"}"
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Conflict detected in SAP S/4HANA during recoupment status query.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0075-rate-limit-429",
+    "id": "I0076-rate-limit-429",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
-          "RATELIMIT"
+        "referenceDocumentNumber": [
+          "RATE-LIMIT-429"
         ]
       }
     },
@@ -213,17 +213,17 @@
     }
   },
   {
-    "id": "I0075-server-error-500",
+    "id": "I0076-server-error-500",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
-          "ERROR500"
+        "referenceDocumentNumber": [
+          "ERROR-500"
         ]
       }
     },
@@ -241,17 +241,17 @@
     }
   },
   {
-    "id": "I0075-unavailable-503",
+    "id": "I0076-unavailable-503",
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/PaymentStatus",
+      "path": "/RecoupmentCollectionStatus",
       "queryStringParameters": {
         "documentType": [
           "FG"
         ],
-        "invoiceNumber": [
-          "MAINTAIN503"
+        "referenceDocumentNumber": [
+          "MAINTENANCE-503"
         ]
       }
     },
@@ -272,11 +272,11 @@
     }
   },
   {
-    "id": "I0075-success-200",
+    "id": "I0076-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0075_v1_2_1.yaml",
-      "operationId": "queryPaymentStatus"
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0076_v1_2_3.yaml",
+      "operationId": "getRecoupmentCollectionStatus"
     },
     "httpResponse": {
       "statusCode": 200,
@@ -285,7 +285,7 @@
           "application/json"
         ]
       },
-      "body": "{\"paymentStatusResult\": {\"returnCode\": \"S\", \"numberOfRecords\": 2, \"PaymentStatusRecords\": [{\"invoiceNumber\": \"5100000042\", \"referenceNumber\": \"FEMAGO-SR-2024-00001\", \"scheduleNumber\": \"SCH-20240115\", \"statusCode\": \"Posted\", \"statusMessage\": \"Payment posted. EFT transfer initiated.\", \"statusDate\": \"20240115\", \"statusTime\": \"093045\", \"cancellationID\": \"\", \"eftTraceNumber\": \"2024011509304501\"}, {\"invoiceNumber\": \"5100000043\", \"referenceNumber\": \"FEMAGO-SR-2024-00002\", \"scheduleNumber\": \"SCH-20240116\", \"statusCode\": \"Cancelled\", \"statusMessage\": \"Payment cancelled at vendor request.\", \"statusDate\": \"20240116\", \"statusTime\": \"140000\", \"cancellationID\": \"CAN2024001\", \"eftTraceNumber\": \"\"}]}}"
+      "body": "{\"RecoupmentStatusRecords\": [{\"referenceDocumentNumber\": \"FEMAGO-RECOUP-2024-00001\", \"earmarkedFundsDocument\": \"0100000042\", \"earmarkedFundsItem\": \"001\", \"paymentDocument\": \"1500000042\", \"paymentScheduleNumber\": \"SCH-20240115\", \"commitmentItem\": \"491000\", \"checkNumber\": \"CHK2024000042\", \"probablePaymentDate\": \"20240215\", \"paymentCurrencyAmount\": \"15000.00\", \"principalAmount\": \"12500.00\"}], \"returnCode\": \"S\", \"numberOfRecords\": 1}"
     },
     "times": {
       "unlimited": true

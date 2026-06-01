@@ -1,19 +1,48 @@
 [
   {
-    "id": "I0063-bad-request-400",
+    "id": "I0061-created-201",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "body": {
         "type": "JSON",
         "json": {
-          "EarmarkedFundsDocument": {
-            "EarmarkedFundsDocument_Type": [
-              {
-                "EarmarkedFundsDocReference": "INVALID-REQUEST-400"
-              }
-            ]
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "NEW-ALLOCATION-201"
+            }
+          }
+        },
+        "matchType": "ONLY_MATCHING_FIELDS"
+      }
+    },
+    "httpResponse": {
+      "statusCode": 201,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000043\", \"itemData\": [{\"itemNum\": \"000001\", \"budType\": \"0100\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"measure\": \"DR-2024-002-00001\", \"totalAmount\": \"1000000.00\", \"itemText\": \"New budget document created\", \"budgetPeriod\": \"2024\", \"messageType\": \"S\", \"message\": \"Budget document created successfully\"}]}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "I0061-bad-request-400",
+    "priority": 10,
+    "httpRequest": {
+      "method": "POST",
+      "path": "/CreateAmendAllocations",
+      "body": {
+        "type": "JSON",
+        "json": {
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "INVALID-REQUEST-400"
+            }
           }
         },
         "matchType": "ONLY_MATCHING_FIELDS"
@@ -26,18 +55,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Required fields missing: EarmarkedFundsDocumentType, EarmarkedFundsDocReference, EarmarkedFundsHeaderText, item fields Supplier and EmrkdFndsAmountInTransCrcy.\"}"
+      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Request body invalid. Check required fields: headerData.headerText, headerData.receiverFund, senderItemData, receiverItemData.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0063-unauthorized-401",
+    "id": "I0061-unauthorized-401",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "headers": {
         "Authorization": [
           "Bearer invalid-token"
@@ -61,11 +90,11 @@
     }
   },
   {
-    "id": "I0063-forbidden-403",
+    "id": "I0061-forbidden-403",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "headers": {
         "Authorization": [
           "Bearer forbidden-token"
@@ -79,18 +108,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /http/amend_create_obligation_odata.\"}"
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /CreateAmendAllocations.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0063-not-found-404",
+    "id": "I0061-not-found-404",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata/unknown"
+      "path": "/CreateAmendAllocations/unknown"
     },
     "httpResponse": {
       "statusCode": 404,
@@ -99,27 +128,25 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"POST /http/amend_create_obligation_odata/unknown does not exist.\"}"
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"POST /CreateAmendAllocations/unknown does not exist.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0063-conflict-409",
+    "id": "I0061-conflict-409",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "body": {
         "type": "JSON",
         "json": {
-          "EarmarkedFundsDocument": {
-            "EarmarkedFundsDocument_Type": [
-              {
-                "EarmarkedFundsDocReference": "DUPLICATE-CONFLICT-409"
-              }
-            ]
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "DUPLICATE-CONFLICT-409"
+            }
           }
         },
         "matchType": "ONLY_MATCHING_FIELDS"
@@ -132,18 +159,18 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Earmarked Funds document with same reference already exists.\"}"
+      "body": "{\"status\": 409, \"error\": \"Conflict\", \"message\": \"Budget allocation document with same key already exists.\"}"
     },
     "times": {
       "unlimited": true
     }
   },
   {
-    "id": "I0063-unsup-media-415",
+    "id": "I0061-unsup-media-415",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "headers": {
         "Content-Type": [
           "application/xml"
@@ -164,20 +191,18 @@
     }
   },
   {
-    "id": "I0063-rate-limit-429",
+    "id": "I0061-rate-limit-429",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "body": {
         "type": "JSON",
         "json": {
-          "EarmarkedFundsDocument": {
-            "EarmarkedFundsDocument_Type": [
-              {
-                "EarmarkedFundsDocReference": "RATE-LIMIT-429"
-              }
-            ]
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "RATE-LIMIT-429"
+            }
           }
         },
         "matchType": "ONLY_MATCHING_FIELDS"
@@ -200,20 +225,18 @@
     }
   },
   {
-    "id": "I0063-server-error-500",
+    "id": "I0061-server-error-500",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "body": {
         "type": "JSON",
         "json": {
-          "EarmarkedFundsDocument": {
-            "EarmarkedFundsDocument_Type": [
-              {
-                "EarmarkedFundsDocReference": "ERROR-500"
-              }
-            ]
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "ERROR-500"
+            }
           }
         },
         "matchType": "ONLY_MATCHING_FIELDS"
@@ -233,20 +256,18 @@
     }
   },
   {
-    "id": "I0063-unavailable-503",
+    "id": "I0061-unavailable-503",
     "priority": 10,
     "httpRequest": {
       "method": "POST",
-      "path": "/http/amend_create_obligation_odata",
+      "path": "/CreateAmendAllocations",
       "body": {
         "type": "JSON",
         "json": {
-          "EarmarkedFundsDocument": {
-            "EarmarkedFundsDocument_Type": [
-              {
-                "EarmarkedFundsDocReference": "MAINTENANCE-503"
-              }
-            ]
+          "createBudgetDocumentRequest": {
+            "headerData": {
+              "headerText": "MAINTENANCE-503"
+            }
           }
         },
         "matchType": "ONLY_MATCHING_FIELDS"
@@ -269,20 +290,20 @@
     }
   },
   {
-    "id": "I0063-success-201",
+    "id": "I0061-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0063_v1_3_2.yaml",
-      "operationId": "amendCreateObligation"
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v1/I0061_v1_2_1.yaml",
+      "operationId": "createAmendAllocations"
     },
     "httpResponse": {
-      "statusCode": 201,
+      "statusCode": 200,
       "headers": {
         "Content-Type": [
           "application/json"
         ]
       },
-      "body": "{\"EarmarkedFundsDocument\": {\"EarmarkedFundsDocument_Type\": {\"EarmarkedFundsDocument\": \"0100000042\", \"DocumentDate\": \"2024-01-15T00:00:00.000\", \"PostingDate\": \"2024-01-15T00:00:00.000\", \"EarmarkedFundsDocumentType\": \"FG\", \"EarmarkedFundsHeaderText\": \"MT\", \"EarmarkedFundsDocReference\": \"FEMAGO-2024-001-REF\", \"to_EarmarkedFundsDocumentItem\": {\"EarmarkedFundsDocumentItem_Type\": [{\"PrdcssrFundsReservationDocItem\": \"001\", \"CommitmentItem\": \"491000\", \"FundsCenter\": \"FEMAHQ0001\", \"Fund\": \"2760110BDR\", \"FunctionalArea\": \"BSEM-DRF-000000\", \"BudgetPeriod\": \"2024\", \"EmrkdFndsAmountInTransCrcy\": \"500000.00\", \"EmrkdFndsItmIsCompleted\": \"X\"}]}}}}"
+      "body": "{\"createBudgetDocumentResponse\": {\"documentNumber\": \"1000000042\", \"itemData\": [{\"itemNum\": \"000001\", \"budType\": \"0100\", \"fund\": \"2760110BDR\", \"fundsCtr\": \"FEMAHQ0001\", \"cmmtItem\": \"491000\", \"funcArea\": \"BSEM-DRF-000000\", \"measure\": \"DR-2024-001-00001\", \"totalAmount\": \"5000000.00\", \"itemText\": \"Budget allocation posted successfully\", \"budgetPeriod\": \"2024\", \"messageType\": \"S\", \"message\": \"Budget line item posted successfully\"}]}}"
     },
     "times": {
       "unlimited": true

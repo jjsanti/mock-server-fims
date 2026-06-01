@@ -151,7 +151,7 @@
     "id": "validate-accounting-line-success",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/I0057_v1_2_6.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v1/I0057_v1_2_6.yaml",
       "operationId": "validateAccountingLine"
     },
     "httpResponse": {

@@ -13,10 +13,14 @@ echo ""
 echo "Loading mock expectations into MockServer at $MOCKSERVER_URL"
 echo ""
 
+EXPECTATIONS_DIR="${EXPECTATIONS_DIR:-/expectations/v1}"
 LOADED=0
 FAILED=0
 
-for file in /expectations/*.json; do
+echo "Loading from: $EXPECTATIONS_DIR"
+echo ""
+
+for file in "$EXPECTATIONS_DIR"/*.json; do
   name=$(basename "$file" .json)
   printf "  %-35s" "$name"
 

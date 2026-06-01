@@ -1,0 +1,170 @@
+[
+  {
+    "id": "validate-accounting-line-business-error",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine",
+      "queryStringParameters": {
+        "fund": [
+          "INVALID*"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"accountInfoResponse\": {\"messageType\": \"E\", \"returnMessage\": \"Fund code INVALID* could not be found or is not a valid combination in SAP S/4HANA. Please verify the ACCS elements and try again.\", \"fundBudgetPeriods\": [], \"commitmentItems\": [], \"functionalAreas\": [], \"fundCenters\": [], \"wbsElements\": []}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-bad-request",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine",
+      "queryStringParameters": {
+        "fund": [
+          "TOOLONGVALUE12345"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"accountInfoResponse\": {\"messageType\": \"E\", \"returnMessage\": \"Query parameter 'fund' exceeds maximum length of 10 characters or contains invalid characters. Value must match pattern ^[A-Za-z0-9*]*$\", \"fundBudgetPeriods\": [], \"commitmentItems\": [], \"functionalAreas\": [], \"fundCenters\": [], \"wbsElements\": []}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-unauthorized",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine",
+      "headers": {
+        "Authorization": [
+          "Bearer invalid-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 401,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ],
+        "WWW-Authenticate": [
+          "Bearer realm=\"SAP BTP\", error=\"invalid_token\", error_description=\"OAuth 2.0 token is missing or invalid\""
+        ]
+      },
+      "body": "{\"status\": 401, \"error\": \"Unauthorized\", \"message\": \"OAuth 2.0 authentication required. Obtain a client credentials token from https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-forbidden",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine",
+      "headers": {
+        "Authorization": [
+          "Bearer forbidden-token"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 403,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"The authenticated client does not have the required 'api' scope to access /AccountingLine. Contact your SAP BTP administrator to verify OAuth client credentials scope assignments.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-not-found",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine/unknown"
+    },
+    "httpResponse": {
+      "statusCode": 404,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 404, \"error\": \"Not Found\", \"message\": \"The endpoint GET /AccountingLine/unknown does not exist. Verify the server URL and path. Expected: /AccountingLine with query parameters.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-internal-server-error",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/AccountingLine",
+      "queryStringParameters": {
+        "fund": [
+          "ERROR500"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+  {
+    "id": "validate-accounting-line-success",
+    "priority": 0,
+    "httpRequest": {
+      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0057_v1_2_8.yaml",
+      "operationId": "validateAccountingLine"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"accountInfoResponse\": {\"messageType\": \"S\", \"returnMessage\": \"Accounting Line Master Data elements validated successfully\", \"fundBudgetPeriods\": [{\"fund\": \"2760110BDR\", \"budgetPeriod\": \"2024\"}, {\"fund\": \"2760120BDR\", \"budgetPeriod\": \"2025\"}], \"commitmentItems\": [{\"commitmentItem\": \"491000\"}, {\"commitmentItem\": \"491100\"}], \"functionalAreas\": [{\"functionalArea\": \"BSEM-DRF-000000\"}, {\"functionalArea\": \"BSEM-DRF-000001\"}], \"fundCenters\": [{\"fundCenter\": \"FEMAHQ0001\"}, {\"fundCenter\": \"FEMARG0002\"}], \"wbsElements\": [{\"wbsElement\": \"DR-2024-001-00001\"}, {\"wbsElement\": \"DR-2024-001-00002\"}]}}"
+    },
+    "times": {
+      "unlimited": true
+    }
+  }
+]

@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: Recoupment Collection Status Lookup API
+  description: API for retrieving recoupment collection status from SAP S/4HANA via SAP BTP.
+  version: 1.2.3
+
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /RecoupmentCollectionStatus:
+    get:
+      summary: Retrieve recoupment collection status
+      operationId: getRecoupmentCollectionStatus
+      parameters:
+        - name: documentType
+          in: query
+          description: Document type for customer payment
+          required: true
+          schema:
+            type: string
+            maxLength: 2
+        - name: referenceDocumentNumber
+          in: query
+          description: Reference Document Number
+          required: false
+          schema:
+            type: string
+            maxLength: 35
+        - name: dateFrom
+          in: query
+          description: Start date for date range (YYYYMMDD)
+          required: false
+          schema:
+            type: string
+            maxLength: 8
+        - name: dateTo
+          in: query
+          description: End date for date range (YYYYMMDD)
+          required: false
+          schema:
+            type: string
+            maxLength: 8
+        - name: timeFrom
+          in: query
+          description: Start time for time range (HHMMSS)
+          required: false
+          schema:
+            type: string
+            maxLength: 6
+        - name: timeTo
+          in: query
+          description: End time for time range (HHMMSS)
+          required: false
+          schema:
+            type: string
+            maxLength: 6
+      responses:
+        '200':
+          description: The request was successful and the response contains the requested data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoupmentCollectionStatusResponse'
+        '400':
+          description: Bad Request – malformed request or invalid parameter format.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecoupmentCollectionStatusResponse'
+        '401':
+          description: Authentication is required or has failed.
+        '403':
+          description: The client does not have permission to access the resource.
+        '404':
+          description: The requested resource could not be found.
+        '409':
+          description: The request could not be completed due to a conflict (e.g., duplicate data).
+        '429':
+          description: The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: The server encountered an unexpected condition.
+        '503':
+          description: The server is currently unable to handle the request (e.g., maintenance).
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access
+  schemas:
+    RecoupmentCollectionStatusResponse:
+      type: object
+      required:
+        - returnCode
+        - numberOfRecords
+      properties:
+        RecoupmentStatusRecords:
+          type: array
+          items:
+            type: object
+            required:
+              - referenceDocumentNumber
+              - earmarkedFundsDocument
+              - earmarkedFundsItem
+              - paymentDocument
+              - paymentScheduleNumber
+              - commitmentItem
+              - checkNumber
+              - probablePaymentDate
+              - paymentCurrencyAmount
+              - principalAmount
+            properties:
+              referenceDocumentNumber:
+                type: string
+                description: Reference Document Number
+                maxLength: 35
+              earmarkedFundsDocument:
+                type: string
+                description: Obligation Document Number
+                maxLength: 10
+              earmarkedFundsItem:
+                type: string
+                description: Obligation Item Number
+                maxLength: 3
+              paymentDocument:
+                type: string
+                description: Payment Document Number
+                maxLength: 10
+              paymentScheduleNumber:
+                type: string
+                description: Payment Schedule Number
+                maxLength: 11
+              commitmentItem:
+                type: string
+                description: Object Class Code
+                maxLength: 24
+              checkNumber:
+                type: string
+                description: Check Number
+                maxLength: 13
+              probablePaymentDate:
+                type: string
+                description: Check Date
+                maxLength: 8
+              paymentCurrencyAmount:
+                type: string
+                description: Check Total
+                maxLength: 23
+              principalAmount:
+                type: string
+                description: Recoup Payment Amount
+                maxLength: 23
+        returnCode:
+          type: string
+          description: Return Code (S = Success, E = Error, M = Max exceeded by 50k)
+          maxLength: 1
+        numberOfRecords:
+          type: integer
+          description: Number of records returned

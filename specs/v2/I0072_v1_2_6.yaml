@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: Invoice Status API
+  description: >
+    API for querying invoice status from S/4HANA and returning transformed invoice status data to boundary systems for reporting and workflow management.
+  version: 1.2.6
+
+servers:
+  - url: http://localhost:1080
+
+security:
+  - oauth2: []
+
+paths:
+  /InvoiceStatus:
+    get:
+      summary: Query invoice status
+      description: >
+        Initiates a query for invoice status, extracts relevant data from S/4HANA, transforms it, and returns the status to the boundary system.
+      operationId: getInvoiceStatus
+      parameters:
+        - name: documentType
+          in: query
+          description: FEMA GO Document Type (FG) or NEMIS-IA Document Type (IA)
+          required: true
+          schema:
+            type: string
+            maxLength: 2
+            pattern: '^[A-Za-z0-9]+$'
+        - name: referenceNumber
+          in: query
+          description: FEMA GO (SupportRequestID) or NEMIS-IA (Registration ID, Disaster Code, Disbursement ID)
+          required: false
+          schema:
+            type: string
+            maxLength: 35
+        - name: dateFrom
+          in: query
+          description: Start of date range (YYYYMMDD) (Posting Date or Processing Date)
+          required: false
+          schema:
+            type: string
+            maxLength: 8
+            pattern: '^\d{4}(?:0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$'
+        - name: dateTo
+          in: query
+          description: End of date range (YYYYMMDD) (Posting Date or Processing Date)
+          required: false
+          schema:
+            type: string
+            maxLength: 8
+            pattern: '^\d{4}(?:0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$'
+        - name: timeFrom
+          in: query
+          description: Start of time range (HHMMSS) (Posting or Processing Time)
+          required: false
+          schema:
+            type: string
+            maxLength: 6
+            pattern: '^(?:[01]\d|2[0-3])(?:[0-5]\d){2}$'
+        - name: timeTo
+          in: query
+          description: End of time range (HHMMSS) (Posting or Processing Time)
+          required: false
+          schema:
+            type: string
+            maxLength: 6
+            pattern: '^(?:[01]\d|2[0-3])(?:[0-5]\d){2}$'
+      responses:
+        '200':
+          description: OK - The request was successful and the response contains the requested data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceStatusResponse'
+        '400':
+          description: Bad Request – malformed request or invalid parameter format.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceStatusResponse'
+        '401':
+          description: Unauthorized - Authentication is required or has failed.
+        '403':
+          description: Forbidden - The client does not have permission to access the resource.
+        '404':
+          description: Not Found - The requested resource could not be found.
+        '409':
+          description: Conflict - The request could not be completed due to a conflict (e.g., duplicate data).
+        '429':
+          description: Too Many Requests - The client has sent too many requests in a given amount of time (rate limit).
+        '500':
+          description: Internal Server Error - The server encountered an unexpected condition.
+        '503':
+          description: Service Unavailable - The server is currently unable to handle the request (e.g., maintenance).
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: OAuth 2.0 client credentials
+      flows:
+        clientCredentials:
+          tokenUrl: https://cid-2aujfrij.authentication.fc.scp.sapns2.us/oauth/token
+          scopes:
+            api: Generic API access
+
+  schemas:
+    InvoiceStatusResponse:
+      type: object
+      properties:
+        invoice_status_response:
+          type: object
+          properties:
+            InvoiceStatusRecord:
+              type: array
+              description: List of invoice status records returned by the lookup
+              items:
+                type: object
+                properties:
+                  referenceNumber:
+                    type: string
+                    description: FEMA GO (SupportRequestID) or NEMIS-IA (Registration ID, Disaster Code, Disbursement ID)
+                    maxLength: 35
+                  invoiceNumber:
+                    type: string
+                    description: Invoice number returned from FIMS
+                    maxLength: 10
+                    pattern: '^[A-Za-z0-9]*$'
+                  statusDate:
+                    type: string
+                    description: Posting Date or Processing Date (YYYYMMDD)
+                    maxLength: 8
+                    pattern: '^\d{4}(?:0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$'
+                  statusTime:
+                    type: string
+                    description: Time of Posting or Processing Error (HHMMSS)
+                    maxLength: 6
+                    pattern: '^(?:[01]\d|2[0-3])(?:[0-5]\d){2}$'
+                  statusCode:
+                    type: string
+                    description: Status Code for NEMIS-IA (Posted, Parked, Funds Block, Error) or FEMA GO (Posted, Error)
+                    maxLength: 25
+                  statusMessage:
+                    type: string
+                    description: Status Message
+                    maxLength: 220
+            returnCode:
+              type: string
+              description: S (Success), E (Error), M (max exceeded)
+              maxLength: 1
+              enum:
+                - S
+                - E
+                - M
+            returnMessage:
+              type: string
+              description: Return Message
+              maxLength: 220
+            numberOfRecords:
+              type: integer
+              description: Number of records returned
+          required:
+            - returnCode
+            - returnMessage
+            - numberOfRecords
+      required:
+        - invoice_status_response
