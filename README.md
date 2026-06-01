@@ -47,3 +47,12 @@ See **[DOCKER_INFO.md](./DOCKER_INFO.md)** for:
 - Adding and editing expectations
 - CI/CD pipeline integration (recommended approach + pipeline example)
 - Technical notes on the distroless image and MockServer quirks
+
+See **[EXPECTATIONS_GUIDE.md](./EXPECTATIONS_GUIDE.md)** for:
+
+- Expectation structure and the priority system
+- Request matching patterns (path, query, body, headers, OpenAPI spec)
+- Static vs Velocity template responses
+- Template recipes: today's date, request body extraction, random alphanumeric IDs, conditionals
+- The sentinel value convention used across all integrations
+- Step-by-step instructions for adding a new expectation
