@@ -43,7 +43,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 400, \"error\": \"Bad Request\", \"message\": \"Query parameter 'fund' exceeds maximum length of 10 characters. Please verify all parameter lengths: fund (10), budgetPeriod (10), fundsCenter (16), commitmentItem (24), functionalArea (16), fundedProgram (24), code (10), fiscalYear (4), fundGroup (24), functionalAreaGroup (24), budgetPeriodGroup (24), fundCenterGroup (24), fundedProgramGroup (24).\"}"
+      "body": "{\"AllocationLookupResponse\": {\"Return\": {\"messageType\": \"E\", \"message\": \"Invalid format for field(s): fund\"}, \"Allocations\": []}}"
     },
     "times": {
       "unlimited": true
@@ -169,7 +169,33 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
+      "body": "{\"AllocationLookupResponse\": { \"Return\": {\"messageType\": \"E\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
+
+    },
+    "times": {
+      "unlimited": true
+    }
+  },
+   {
+    "id": "I0060-lookup-allocated-budget-internal-server-error",
+    "priority": 10,
+    "httpRequest": {
+      "method": "GET",
+      "path": "/LookUpforAllocatedBudget",
+      "queryStringParameters": {
+        "functionalArea": [
+          "AAA0.000.0000DR"
+        ]
+      }
+    },
+    "httpResponse": {
+      "statusCode": 500,
+      "headers": {
+        "Content-Type": [
+          "application/json"
+        ]
+      },
+      "body": "{\"AllocationLookupResponse\": { \"Return\": {\"messageType\": \"E\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
     },
     "times": {
       "unlimited": true

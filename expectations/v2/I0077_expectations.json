@@ -222,7 +222,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+      "body": "{\"VendorValidationResponse\": {\"vendorAccountInfo\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No vendor data found for the provided parameters.\"}}}"
     },
     "times": {
       "unlimited": true
@@ -260,7 +260,7 @@
     "id": "I0077-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0077_v1_2_6.yaml"
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0077_v1_2_6.yaml"
     },
     "httpResponse": {
       "statusCode": 200,

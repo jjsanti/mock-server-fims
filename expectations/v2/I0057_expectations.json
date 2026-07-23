@@ -141,7 +141,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
+      "body": "{\"accountInfoResponse\": { \"Return\": {\"messageType\": \"E\", \"message\": \"An unexpected error occurred in the SAP BTP integration layer or SAP S/4HANA. Please retry the request. If the problem persists, contact the SAP BTP administrator.\"}"
     },
     "times": {
       "unlimited": true

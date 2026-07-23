@@ -4,7 +4,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "queryStringParameters": {
         "reference": [
           "NOTFOUND"
@@ -29,7 +29,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "queryStringParameters": {
         "referenceDocumentNumber": [
           "TOOLONGVALUE12345"
@@ -54,7 +54,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "headers": {
         "Authorization": [
           "Bearer invalid-token"
@@ -82,7 +82,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "headers": {
         "Authorization": [
           "Bearer forbidden-token"
@@ -96,7 +96,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access /http/ObligationlookUp.\"}"
+      "body": "{\"status\": 403, \"error\": \"Forbidden\", \"message\": \"Client lacks required 'api' scope to access  /ObligationlookUp.\"}"
     },
     "times": {
       "unlimited": true
@@ -107,7 +107,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp/unknown"
+      "path": "/ObligationlookUp/unknown"
     },
     "httpResponse": {
       "statusCode": 404,
@@ -127,7 +127,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "queryStringParameters": {
         "reference": [
           "RATE-LIMIT-429"
@@ -155,7 +155,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "queryStringParameters": {
         "reference": [
           "ERROR-500"
@@ -169,7 +169,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+      "body": "{\"obligationLookupResponse\": {\"obligations\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No obligation data found for the provided parameters.\"}}}"
     },
     "times": {
       "unlimited": true
@@ -180,7 +180,7 @@
     "priority": 10,
     "httpRequest": {
       "method": "GET",
-      "path": "/http/ObligationlookUp",
+      "path": "/ObligationlookUp",
       "queryStringParameters": {
         "reference": [
           "MAINTENANCE-503"
@@ -207,7 +207,7 @@
     "id": "I0073-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0073_v1_1_7.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0073_v1_1_7.yaml",
       "operationId": "getObligationDetails"
     },
     "httpResponse": {

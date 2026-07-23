@@ -18,7 +18,7 @@
           "application/json"
         ]
       },
-      "body": "{\"commitmentLookupResponse\": {\"commitments\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No commitment data found for the provided parameters.\"}}}"
+      "body": "{\"commitmentLookupResponse\": {\"commitments\": [], \"status\": {\"messageType\": \"S\", \"messageText\": \"No commitment data found for the provided parameters.\"}}}"
     },
     "times": {
       "unlimited": true
@@ -194,7 +194,7 @@
           "application/json"
         ]
       },
-      "body": "{\"status\": 500, \"error\": \"Internal Server Error\", \"message\": \"Unexpected error in SAP BTP or SAP S/4HANA.\"}"
+      "body": "{\"commitmentLookupResponse\": {\"commitments\": [], \"status\": {\"messageType\": \"E\", \"messageText\": \"No commitment data found for the provided parameters.\"}}}"
     },
     "times": {
       "unlimited": true
@@ -232,7 +232,7 @@
     "id": "I0064-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0064_v1_0_2.yaml"
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0064_v1_0_2.yaml"
     },
     "httpResponse": {
       "statusCode": 200,

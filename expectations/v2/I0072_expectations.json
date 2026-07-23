@@ -275,7 +275,7 @@
     "id": "I0072-success-200",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0072_v1_2_6.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0072_v1_2_6.yaml",
       "operationId": "getInvoiceStatus"
     },
     "httpResponse": {

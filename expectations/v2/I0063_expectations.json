@@ -272,7 +272,7 @@
     "id": "I0063-success-201",
     "priority": 0,
     "httpRequest": {
-      "specUrlOrPayload": "file:/opt/mockserver/specs/v2/I0063_v1_3_2.yaml",
+      "specUrlOrPayload": "file:/opt/mockserver/specs/I0063_v1_3_2.yaml",
       "operationId": "amendCreateObligation"
     },
     "httpResponse": {
